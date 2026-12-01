@@ -2,10 +2,10 @@
 
 A server icon in the Omarchy bar that watches your Proxmox server. It stays
 in the bar's own color while all is well, turns the theme's accent under
-heavy load or with a failed service, and the urgent color when something is
-critical or the server can't be reached. Click it for a small overview
-like Omarchy's own popups: CPU and temperature, memory, VMs and containers,
-what's wrong, and every node of your cluster (a standalone
+heavy load, with a failed service, or on a power cut, and the urgent color
+when something is critical or the server can't be reached. Click it for a
+small overview like Omarchy's own popups: CPU and temperature, memory, VMs
+and containers, the UPS, what's wrong, and every node of your cluster (a standalone
 server shows as its one node); right-click it to open
 [ProxView](https://github.com/KushPaffer/proxview), the full dashboard.
 
@@ -15,13 +15,13 @@ server shows as its one node); right-click it to open
 
 The icon reads the server through the ProxView app, so install that first
 and connect your server in its window. This builds release
-[v0.2.0](https://github.com/KushPaffer/proxview/releases/tag/v0.2.0) at its
+[v0.3.0](https://github.com/KushPaffer/proxview/releases/tag/v0.3.0) at its
 exact commit, and stops before building if that checkout fails, so what you
 build is what was reviewed:
 
 ```sh
 git clone https://github.com/KushPaffer/proxview &&
-  git -C proxview checkout --detach 2fe6d690f8e36b0427983c30c3fe0d8becf509d0 &&
+  git -C proxview checkout --detach da52ba49a408ca51e48f20e461e71c7de940da5a &&
   proxview/bin/install
 ```
 
@@ -41,8 +41,8 @@ graphics load, and services. Details are in the
 | Color | When |
 | --- | --- |
 | Bar color | all is well |
-| Accent | CPU ≥ 75 %, memory ≥ 85 %, CPU ≥ 75 °C, storage ≥ 85 % full, a failed service, or SSH unavailable |
-| Urgent | CPU ≥ 90 %, memory ≥ 92 %, CPU ≥ 85 °C, graphics ≥ 90 °C, storage ≥ 95 % full, or the server is down |
+| Accent | CPU ≥ 75 %, memory ≥ 85 %, CPU ≥ 75 °C, storage ≥ 85 % full, a failed service, SSH unavailable, or a UPS on battery (power cut) |
+| Urgent | CPU ≥ 90 %, memory ≥ 92 %, CPU ≥ 85 °C, graphics ≥ 90 °C, storage ≥ 95 % full, a UPS battery low, or the server is down |
 | Faded | ProxView isn't set up yet |
 
 The icon asks `proxview status --json` every 15 seconds.
