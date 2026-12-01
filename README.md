@@ -3,8 +3,10 @@
 A server icon in the Omarchy bar that watches your Proxmox server. It stays
 in the bar's own color while all is well, turns the theme's accent under
 heavy load or with a failed service, and the urgent color when something is
-critical or the server can't be reached. Hover it for CPU, temperature,
-memory, graphics, VMs and containers, and what's wrong; click it to open
+critical or the server can't be reached. Click it for a small overview
+like Omarchy's own popups: CPU and temperature, memory, VMs and containers,
+what's wrong, and every node of your cluster (a standalone
+server shows as its one node); right-click it to open
 [ProxView](https://github.com/KushPaffer/proxview), the full dashboard.
 
 ![ProxView, which the icon opens](preview.png)
@@ -13,13 +15,13 @@ memory, graphics, VMs and containers, and what's wrong; click it to open
 
 The icon reads the server through the ProxView app, so install that first
 and connect your server in its window. This builds release
-[v0.1.0](https://github.com/KushPaffer/proxview/releases/tag/v0.1.0) at its
+[v0.2.0](https://github.com/KushPaffer/proxview/releases/tag/v0.2.0) at its
 exact commit, and stops before building if that checkout fails, so what you
 build is what was reviewed:
 
 ```sh
 git clone https://github.com/KushPaffer/proxview &&
-  git -C proxview checkout --detach dcf0e282b91fa5efdb9ac20423e2236655b89383 &&
+  git -C proxview checkout --detach 2fe6d690f8e36b0427983c30c3fe0d8becf509d0 &&
   proxview/bin/install
 ```
 
