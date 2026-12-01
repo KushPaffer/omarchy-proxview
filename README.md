@@ -21,7 +21,7 @@ build is what was reviewed:
 
 ```sh
 git clone https://github.com/KushPaffer/proxview &&
-  git -C proxview checkout --detach da52ba49a408ca51e48f20e461e71c7de940da5a &&
+  git -C proxview checkout --detach 33ad7341dbb901620495bd59d3437ca7a0058bf1 &&
   proxview/bin/install
 ```
 
