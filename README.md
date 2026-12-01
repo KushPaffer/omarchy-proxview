@@ -12,15 +12,15 @@ memory, graphics, VMs and containers, and what's wrong; click it to open
 ## Install
 
 The icon reads the server through the ProxView app, so install that first
-and connect your server in its window. These steps build release
+and connect your server in its window. This builds release
 [v0.1.0](https://github.com/KushPaffer/proxview/releases/tag/v0.1.0) at its
-exact commit, so what you build is what was reviewed:
+exact commit, and stops before building if that checkout fails, so what you
+build is what was reviewed:
 
 ```sh
-git clone https://github.com/KushPaffer/proxview
-cd proxview
-git checkout --detach dcf0e282b91fa5efdb9ac20423e2236655b89383
-bin/install
+git clone https://github.com/KushPaffer/proxview &&
+  git -C proxview checkout --detach dcf0e282b91fa5efdb9ac20423e2236655b89383 &&
+  proxview/bin/install
 ```
 
 Then add the icon:
