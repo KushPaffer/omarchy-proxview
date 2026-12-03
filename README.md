@@ -15,13 +15,13 @@ server shows as its one node); right-click it to open
 
 The icon reads the server through the ProxView app, so install that first
 and connect your server in its window. This builds release
-[v0.4.2](https://github.com/KushPaffer/proxview/releases/tag/v0.4.2) at its
+[v0.4.3](https://github.com/KushPaffer/proxview/releases/tag/v0.4.3) at its
 exact commit, and stops before building if that checkout fails, so what you
 build is what was reviewed:
 
 ```sh
 git clone https://github.com/KushPaffer/proxview &&
-  git -C proxview checkout --detach 2f93e248cde676e3db8b461ca9a8744b0087b81a &&
+  git -C proxview checkout --detach b8ee1e5a836fd96b5081b72239b7d3c4e3c39887 &&
   proxview/bin/install
 ```
 
